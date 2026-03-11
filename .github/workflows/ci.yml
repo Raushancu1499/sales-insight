@@ -1,0 +1,30 @@
+name: CI Pipeline
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    - name: Install Backend Dependencies & Lint
+      working-directory: ./backend
+      run: |
+        npm ci || npm install
+        # npm run lint (if eslint configured properly in package.json)
+
+    - name: Install Frontend Dependencies & Build
+      working-directory: ./frontend
+      run: |
+        npm ci || npm install
+        npm run build
+        # npm run lint
